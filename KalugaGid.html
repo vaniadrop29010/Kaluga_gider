@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КалугаГид – Все события и афиша Калуги</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== СБРОС И БАЗОВЫЕ СТИЛИ ===== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2634;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s ease;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== ЦВЕТОВАЯ ПАЛИТРА ===== */
+        
+         :root {
+            --primary-dark: #0a1f33;
+            --primary-mid: #1c3e5c;
+            --accent-orange: #f5923e;
+            --accent-light: #fff4e6;
+            --bg-white: #ffffff;
+            --text-dark: #1e2c3a;
+            --text-grey: #5b6f82;
+            --card-shadow: 0 12px 28px -8px rgba(10, 31, 51, 0.08);
+            --radius: 18px;
+        }
+        /* ===== HEADER ===== */
+        
+        header {
+            background: var(--bg-white);
+            padding: 18px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-mid);
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+        
+        .logo span {
+            color: var(--accent-orange);
+            display: inline-block;
+            animation: logoPulse 2.8s ease-in-out infinite;
+            transform-origin: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-weight: 600;
+            color: var(--text-grey);
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+        /* ===== HERO ===== */
+        
+        .hero {
+            background: linear-gradient(135deg, #eaf3ff 0%, #dbeafe 100%);
+            padding: 70px 0 60px;
+            margin-bottom: 40px;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: "🎭🎪🎬🚴";
+            position: absolute;
+            right: -30px;
+            top: -30px;
+            font-size: 120px;
+            opacity: 0.15;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+        
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--accent-orange);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-grey);
+            max-width: 600px;
+            margin-bottom: 24px;
+        }
+        
+        .hero-highlight {
+            background: var(--accent-orange);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        /* ===== ФИЛЬТРЫ ===== */
+        
+        .filters-panel {
+            background: var(--bg-white);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 24px;
+        }
+        
+        .filters-panel label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1 1 180px;
+        }
+        
+        .filters-panel select,
+        .filters-panel input {
+            padding: 10px 14px;
+            border: 1px solid #dfe7ef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #fafcff;
+            transition: 0.2s;
+            width: 100%;
+            cursor: pointer;
+        }
+        
+        .filters-panel select:focus,
+        .filters-panel input:focus {
+            border-color: var(--accent-orange);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(245, 146, 62, 0.15);
+        }
+        /* Стилизация и интерактивность иконки календаря */
+        
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background-color: transparent;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            background-color: rgba(245, 146, 62, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .filters-panel .reset-btn {
+            background: var(--primary-mid);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: auto;
+        }
+        
+        .filters-panel .reset-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+        /* ===== СЕТКА МЕРОПРИЯТИЙ ===== */
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            grid-auto-rows: 1fr;
+            margin-bottom: 50px;
+        }
+        
+        .event-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 16px 18px 18px;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--accent-orange);
+            position: relative;
+            height: 100%;
+            min-height: 280px;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px -8px rgba(10, 31, 51, 0.15);
+        }
+        
+        .event-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--accent-light);
+            color: var(--accent-orange);
+            padding: 2px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+        
+        .event-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .event-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            font-size: 0.8rem;
+            color: var(--text-grey);
+            margin-bottom: 6px;
+            margin-top: 4px;
+        }
+        
+        .event-meta i {
+            font-style: normal;
+            background: #f0f4f9;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        
+        .event-desc {
+            color: #3a4d60;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: clip;
+        }
+        
+        .event-link {
+            display: inline-block;
+            background: var(--primary-mid);
+            color: #fff;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            align-self: flex-start;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .event-link:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(28, 62, 92, 0.3);
+        }
+        /* ===== СТРАНИЦА МЕРОПРИЯТИЯ ===== */
+        
+        .event-page {
+            display: none;
+        }
+        
+        .event-page.active {
+            display: block;
+        }
+        
+        .main-page.hidden {
+            display: none;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            padding: 10px 24px;
+            background: var(--primary-mid);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+        
+        .back-btn:hover {
+            background: var(--primary-dark);
+            transform: translateX(-4px);
+        }
+        
+        .event-detail {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .event-detail-header {
+            margin-bottom: 30px;
+        }
+        
+        .event-detail-category {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--accent-light);
+            color: var(--accent-orange);
+            padding: 4px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        
+        .event-detail-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+        
+        .event-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .event-detail-meta-item {
+            background: #f0f4f9;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            color: var(--text-grey);
+        }
+        
+        .event-detail-info {
+            margin-bottom: 30px;
+        }
+        
+        .event-detail-info h3 {
+            color: var(--primary-mid);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .event-detail-info p {
+            color: #3a4d60;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .event-detail-program {
+            margin-bottom: 30px;
+        }
+        
+        .event-detail-program h3 {
+            color: var(--primary-mid);
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+        }
+        
+        .program-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #eef3f8;
+            color: #3a4d60;
+            font-size: 1.05rem;
+        }
+        
+        .program-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-detail-contacts {
+            background: #f8fafd;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .event-detail-contacts h3 {
+            color: var(--primary-mid);
+            margin-bottom: 16px;
+        }
+        
+        .contact-item {
+            margin-bottom: 8px;
+            color: #3a4d60;
+        }
+        
+        .event-original-link {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 20px;
+        }
+        
+        .event-original-link:hover {
+            background: #e07d2a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 146, 62, 0.3);
+        }
+        /* ===== ЛАГЕРНЫЕ СМЕНЫ ===== */
+        
+        .camps-wrapper {
+            margin: 60px 0 40px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        
+        .camp-group {
+            margin-bottom: 48px;
+        }
+        
+        .camp-group-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-mid);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #dce6f0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .camp-group-title a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-orange);
+            background: var(--accent-light);
+            padding: 4px 16px;
+            border-radius: 30px;
+        }
+        
+        .camp-group-title a:hover {
+            background: var(--accent-orange);
+            color: #fff;
+        }
+        
+        .camp-shifts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .camp-shift {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 20px 20px 24px;
+            transition: 0.2s;
+            border-top: 5px solid #eef3f8;
+        }
+        
+        .camp-shift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            border-top-color: var(--accent-orange);
+        }
+        
+        .shift-dates {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--accent-orange);
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .shift-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+        
+        .shift-desc {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .shift-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .shift-tags span {
+            background: #f0f4f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--primary-mid);
+        }
+        /* ===== ФУТЕР ===== */
+        
+        footer {
+            background: var(--primary-dark);
+            color: #cbdae6;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+            border-radius: 30px 30px 0 0;
+        }
+        
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+        }
+        
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        
+        .footer-col p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #b0c4d9;
+        }
+        
+        .footer-col a {
+            color: #e3c8a5;
+            transition: 0.2s;
+        }
+        
+        .footer-col a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-copy {
+            text-align: center;
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.9rem;
+            color: #8ba0b5;
+        }
+        /* ===== АНИМАЦИЯ ЛОГОТИПА ===== */
+        
+        @keyframes logoPulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(245, 146, 62, 0);
+            }
+            50% {
+                transform: scale(1.08);
+                text-shadow: 0 0 18px rgba(245, 146, 62, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(245, 146, 62, 0);
+            }
+        }
+        /* ===== АДАПТИВ ===== */
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .filters-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filters-panel .reset-btn {
+                margin-left: 0;
+            }
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            .camp-shifts {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero::after {
+                opacity: 0.05;
+                font-size: 80px;
+                right: -20px;
+                top: -20px;
+            }
+            .event-detail {
+                padding: 20px;
+            }
+            .event-detail-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero p {
+                font-size: 1rem;
+            }
+            .event-title {
+                font-size: 1.1rem;
+            }
+        }
+        
+        .empty-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 0;
+            color: var(--text-grey);
+            font-size: 1.1rem;
+            background: var(--bg-white);
+            border-radius: var(--radius);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo" onclick="goToMainPage()">Калуга<span>Гид</span></div>
+            <nav class="nav-links">
+                <a href="#events" onclick="goToMainPage()">Афиша</a>
+                <a href="#camps" onclick="goToMainPage()">Лагеря</a>
+                <a href="#about">О проекте</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== ГЛАВНАЯ СТРАНИЦА ===== -->
+    <div id="mainPage" class="main-page">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Всё лучшее в <span>Калуге</span><br>в одном месте</h1>
+                    <p>Кино, театры, лекции, спорт, выставки и детские лагеря. Мы собираем для вас только актуальные события и проверенные площадки города.</p>
+                    <div class="hero-highlight">
+                        Некоммерческий проект для жителей и гостей города
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="container">
+            <section class="filters-panel" id="filters">
+                <label>Категория
+                    <select id="categoryFilter">
+                        <option value="all">Все события</option>
+                        <option value="кино">Кино</option>
+                        <option value="театр">Театр</option>
+                        <option value="спорт">Спорт / Забеги</option>
+                        <option value="выставка">Выставки</option>
+                        <option value="лекция">Лекции</option>
+                        <option value="экскурсия">Экскурсии</option>
+                        <option value="лагерь">Лагеря</option>
+                        <option value="другое">Другое</option>
+                    </select>
+                </label>
+                <label>Дата
+                    <input type="date" id="dateFilter" placeholder="Выберите дату">
+                </label>
+                <button class="reset-btn" id="resetFilters">Показать всё</button>
+            </section>
+
+            <section id="events">
+                <h2 class="section-title">Афиша на ближайшее время</h2>
+                <div id="eventsContainer" class="events-grid"></div>
+            </section>
+
+            <section id="camps" class="camps-wrapper">
+                <h2 class="section-title">Детские лагеря Калуги</h2>
+                <div id="campsContainer"></div>
+            </section>
+        </main>
+
+        <footer id="about">
+            <div class="container footer-inner">
+                <div class="footer-col">
+                    <h4>О проекте</h4>
+                    <p><strong>КалугаГид</strong> — некоммерческий информационный сервис. Мы не продаём билеты и не получаем комиссий. Все ссылки ведут на официальные страницы организаторов. Проект создан для удобства жителей и гостей Калуги, чтобы вы всегда
+                        знали, чем заняться в городе.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>Если вы организатор и хотите добавить событие — пишите на <a href="mailto:infokalugagid@gmail.com">infokalugagid@gmail.com</a></p>
+                    <br>
+                    <p style="margin-top: 10px;">Мы открыты к сотрудничеству и обсуждению.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Полезные ссылки</h4>
+                    <p><a href="https://sokol.razvitie40.ru/#shifts" target="_blank">Лагерь «Сокол»</a><br>
+                        <a href="https://teatrkaluga.ru/" target="_blank">Калужский драмтеатр</a><br>
+                        <a href="https://gmik.ru/" target="_blank">Музей космонавтики</a><br>
+                        <a href="https://probeg.org/event/71722/" target="_blank">Калужский марафон</a>
+                    </p>
+                </div>
+            </div>
+            <div class="container footer-copy">
+                &copy; 2026 КалугаГид. Все данные предоставлены для ознакомления.
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== СТРАНИЦА МЕРОПРИЯТИЯ ===== -->
+    <div id="eventPage" class="event-page"></div>
+
+    <script>
+        // ============================================================
+        //  ДАННЫЕ МЕРОПРИЯТИЙ (Сокращённые и логичные описания)
+        // ============================================================
+        const eventsData = [{
+                id: 1,
+                title: 'Последний богатырь. Колобок',
+                category: 'кино',
+                date: '2026-08-18',
+                time: '16:25',
+                place: 'Кинотеатр «Центральный»',
+                desc: 'Колобок отправляется в опасное и весёлое приключение в поисках своего призвания. Семейный фильм с юмором и сюрпризами.',
+                link: 'https://kinowidget.kinoplan.ru/release/487/24250',
+                fullDesc: 'Это не просто «ещё одна сказка». Это — подлинная история самого харизматичного жителя Белогорья и вселенной «Последнего богатыря».Мы узнаем, с какой коварной целью его испекли, как ему удалось сбежать от бабушки с дедушкой, как он скитался по лесам, случайно попал в банду настоящих разбойников и, сам того не желая, стал напарником неудачливого пекаря Тихона и необычной, смелой девушки по имени Лада.Это не просто побег — это путь к свободе. Впереди их ждут погони, коварные ловушки, неожиданные союзники и, конечно, ответ на главный вопрос: может ли простой Колобок стать настоящим героем?Зрителей ждёт яркий юмор, невероятные приключения и та самая тёплая атмосфера, за которую мы так любим мир «Последнего богатыря». Приходите всей семьёй — будет смешно, динамично и очень по-душевному!',
+                program: [
+                    '16:25 — Начало фильма',
+                    '18:16 — Конец'
+                ],
+                contacts: 'Касса: +8 (495) 230-01-24',
+                age: '6+',
+                price: 'от 400 ₽'
+            }, {
+                id: 2,
+                title: 'Смешарики сквозь вселенные',
+                category: 'кино',
+                date: '2026-08-20',
+                time: '13:20',
+                place: 'Синема Стар Калуга РИО',
+                desc: 'Крош и Ёжик попадают в опасную космическую игру. Увлекательное приключение о дружбе для всей семьи.',
+                link: 'https://cinemastar.ru/film/1305?date=2026-08-08',
+                fullDesc: 'Смешарики Крош и Ёжик находят в Ромашковой долине необычное устройство, которое переносит их в игру про будущее, где они — обычные дети на космическом корабле, летящем на Марс. Приключения начинаются тогда, когда герои осознают – это не игра.',
+                program: [
+                    '13:20 — начало фильма',
+                    '15:12 -конец фильма '
+                ],
+                contacts: ' Адрес: Калужская обл., г. Калуга, ул. Кирова, д. 19',
+                age: '6+',
+                price: '600 ₽'
+            }, {
+                id: 3,
+                title: 'Ежегодный полумарафон',
+                category: 'спорт',
+                date: '2026-08-30',
+                time: '09:00',
+                place: 'Старт: Площадь Победы',
+                desc: 'Забеги на 5, 10 и 21 км по историческому центру Калуги. Каждый участник получит медаль и подарки.',
+                link: 'https://probeg.org/event/71722/',
+                fullDesc: 'Традиционный калужский полумарафон собирает более 2000 участников со всей России. Трасса проложена по историческому центру города, проходит мимо главных достопримечательностей. Дистанции: 5 км, 10 км и 21,1 км. Каждый финишёр получает медаль и памятный подарок.',
+                program: [
+                    '9:00 — Начало',
+                ],
+                contacts: 'Регистрация: https://arenora.ru/news/svyshe-600-begunov-vyydut-na-nochnoy-2026-08-07',
+                age: '18+ (для 21,1 км), 14+ (для 5 и 10 км)',
+                price: 'от 800 ₽ (до 15 августа), 1200 ₽ (после)'
+            }, {
+                id: 4,
+                title: 'Шоу каскадёров мастера Панина «Русский форсаж»',
+                category: 'Авто-мото. Шоу. Детям. На воздухе.',
+                date: '2026-08-16',
+                time: '15:00',
+                place: 'Парковка ТРЦ «Торговый квартал»',
+                desc: 'Смертельные кульбиты, прыжки сквозь огонь и захватывающие погони.',
+                link: 'https://afisha.yandex.ru/kaluga/show/shou-kaskadiorov-mastera-panina-russkii-forsazh?source=selection-events&rubricCode=main&refererSelection=main_page_landing&refererSurface=selection',
+                fullDesc: 'Шоу каскадёров мастера Панина «Русский Форсаж» в вашем городе! Трюки из мировых блокбастеров — «живьём», прямо перед вами! Это не просто трюки — это зрелище, которое изменит ваше представление о человеческих возможностях!    Исполнители трюков — Лауреаты Всемирной премии каскадёров «Таурус», чемпионы мира Международного Фестиваля каскадёров «Прометей»! Вы станете свидетелями 3-х рекордов мира!',
+                program: [
+                    '15:00 — Начало'
+                ],
+                contacts: 'Регистрация: https://afisha.yandex.ru/kaluga/show/shou-kaskadiorov-mastera-panina-russkii-forsazh?source=selection-events&rubricCode=main&refererSelection=main_page_landing&refererSurface=selection',
+                age: '0+',
+                price: 'Детский билет ( с 5-14 лет) 1 300  ₽ Взрослый (с 14 лет) 1 500  ₽ VIP-билет   2 500  ₽'
+            }, {
+                id: 5,
+                title: 'Выступление Акстара',
+                category: 'Концерт. РОК. ПОП.',
+                date: '2026-11-06',
+                time: '19:00',
+                place: 'Арена КТЗ',
+                desc: 'Akstar в туре «Вне времени»: гитарная исповедь, где привычные мелодии раскрываются с неожиданной стороны.',
+                link: 'https://afisha.yandex.ru/kaluga/concert/akstar-tour?rubricCode=main&source=viewed_events ',
+                fullDesc: 'Akstar. Тур «Вне времени» — это не просто концерт, это гитарная исповедь, переплетённая со временем. Акстар, известный своей невероятной техникой фингерстайла и способностью превращать одну акустическую гитару в целый оркестр, привозит в Калугу программу, где привычные мелодии раскрываются с новой, неожиданной стороны.В этот вечер вы не услышите «типовой» концерт. Вы станете свидетелем того, как 6 струн могут передать всю гамму эмоций — от светлой грусти до всепоглощающей страсти. Это музыка, которая проникает под кожу и остаётся с вами надолго. Акстар виртуозно соединяет барочную классику, атмосферу кинематографа и современный гитарный арт-рок в одном выступлении.🎼 Что прозвучит (программа выступления)В основе концерта — попурри и кавер-версии, мастерски аранжированные Акстаром. Вас ждёт настоящее путешествие по музыкальным вселенным:«Requiem for a Dream» — культовая, гипнотическая тема из одноимённого фильма, которая в его исполнении обретает почти осязаемую тяжесть, давящую на эмоции.«Shape of My Heart» — легендарная композиция Стинга, превращённая в проникновенную, тихую гитарную молитву о чувствах и судьбе.«Crow» (Jinsan Kim) — виртуозная и технически сложная пьеса, которая требует невероятной беглости пальцев и чувства ритма; Акстар исполняет её с филигранной точностью«Carmen Habanera» — ритмичная и страстная ария из оперы Бизе, переосмысленная через современную гитарную обработку, полную огня и испанского темперамента.«Moonlight Sonata» (Лунная соната Бетховена) — великая классика. В руках Акстара она не звучит как «проигрывание нот», а перерождается в глубину, космос и ту самую таинственную лунную ночь, которую задумывал композитор.И это лишь часть программы! Вас также ждёт презентация новых авторских треков из тура «Вне времени», которые Акстар ещё не записывал в студии, но уже исполняет живьём',
+                program: [
+                    '19:00 — Начало концерта'
+                ],
+                contacts: 'Адрес: ул. Московская, 212 | Тел: +7 (4842) 20-11-33',
+                age: '6+',
+                price: 'от 1800 ₽ до 4500 ₽'
+            }, {
+                id: 6,
+                title: 'Программа «Код Циолковского»',
+                category: 'поход в музей',
+                date: '2026-08-08',
+                time: '10:00-18:00',
+                place: 'Калужская обл., г. Калуга, ул. Академика Королева, д. 2',
+                desc: 'Экскурсия-квест с Циолковским, полёт в 5D-кабине и знакомство с идеями учёного.',
+                link: 'https://gmik.ru/',
+                fullDesc: 'Посетителям предстоит прогуляться по залам музея вместе с Константином Эдуардовичем Циолковским в интерактивной экскурсии-квесте «По стопам Циолковского». Ученый расскажет о своих идеях освоения космоса, затем вместе с гостем найдет среди экспонатов современное воплощение этих задумок. После квеста посетители приглашаются в научно-приключенческий комплекс, где совершат путешествие в будущее, чтобы узнать о перспективных идеях Циолковского, которые людям еще предстоит воплотить, а также осуществят космический полет в 5D-кабине.',
+                program: [
+                    'Время работы: 10:00 - 18:00'
+                ],
+                contacts: 'Контакты для предварительной записи: 8 (800) 200-79-22, +7 (48-42) 70-50-25, +7 919 037-33-22',
+                age: '0+',
+                price: '(от 750 ₽)'
+            }, {
+                id: 7,
+                title: 'Щелкунчик',
+                category: 'Концерт,Ёлки, Песочное шоу, Детям, Классическая музыка  ',
+                date: '2026-12-13',
+                time: '18:00',
+                place: 'Областной молодёжный центр. Ул. Салтыкова-Щедрина, 10',
+                desc: 'Песочное шоу под живую музыку. История о деревянном Щелкунчике, смелой девочке и чуде, которое бывает только под Новый год.',
+                link: 'https://afisha.yandex.ru/kaluga/concert/shchelkunchik-artskazka?event=6491c14761be7b006119601f&source=viewed_events',
+                fullDesc: '«Щелкунчик» от Артсказки — вечер, когда граница между музыкой, песком и чудом исчезает.Под звуки рояля и мерцание свечей рождается магия: из лёгких движений художника прямо на ваших глазах складываются картины, которые живут в ритме Чайковского. Аранжировка Михаила Плетнёва придаёт знакомым мелодиям особую глубину — и будто открывает дверь в ту самую гостиную, где в воздухе уже витает ожидание чуда.Что скрывает деревянный Щелкунчик, подаренный Дроссельмейером? Почему в Новогоднюю ночь даже самые простые вещи становятся волшебными? Ответы — не в словах, а в музыке и песке, в детских улыбках и в том особенном тепле, которое остаётся после настоящего праздника.Приходите — пусть эта сказка станет вашей семейной историей, которую вы будете вспоминать весь год.',
+                program: [
+                    '18:00 — начало представления',
+                ],
+                contacts: 'Адрес: ул. Театральная, 15 | Тел: ++7 (484) 250-98-66',
+                age: '6+',
+                price: 'от 1200 ₽ до 2000 ₽ '
+            }, {
+                id: 14,
+                title: 'Сокол: «Печать сказочной темницы»',
+                category: 'лагерь',
+                date: '2026-06-01',
+                time: 'все дни',
+                place: 'Лагерь «Сокол»',
+                desc: 'Творческая смена «Печать сказочной темницы»: создание персонажей, сюжетов, иллюстраций и спектаклей. Каждый юный автор получит свою напечатанную книгу сказок.',
+                link: 'https://sokol.razvitie40.ru/#shifts',
+                fullDesc: 'Творческая смена для юных писателей и сказочников. Дети погружаются в мир фантазии: создают своих персонажей, придумывают сюжеты, иллюстрируют книги и ставят спектакли по собственным произведениям. В конце смены каждый участник получает напечатанную книгу своих сказок.',
+                program: [
+                    '1-7 день: Создание персонажей и мира',
+                    '8-14 день: Развитие сюжета и написание глав',
+                    '15-20 день: Иллюстрирование и оформление',
+                    '21 день: Презентация книги и спектакль'
+                ],
+                contacts: 'www.sokol.razvitie40.ru | Тел: +7 (4842) 99-99-99',
+                age: '7-14 лет',
+                price: '38 500 ₽ за смену'
+            }, {
+                id: 15,
+                title: 'Сокол: «Гигантская сменка»',
+                category: 'лагерь',
+                date: '2026-06-24',
+                time: 'все дни',
+                place: 'Лагерь «Сокол»',
+                desc: 'Погружение в атмосферу «зарниц» и песен у костра в духе настоящих пионерских лагерей.',
+                link: 'https://sokol.razvitie40.ru/#shifts',
+                fullDesc: 'Ностальгическая смена в духе пионерских лагерей: утренние линейки, зарницы, песни у костра и вечерние легенды. Дети учатся дружить, работать в команде и преодолевать трудности. Каждый отряд проходит испытания и зарабатывает значки.',
+                program: [
+                    'Ежедневно: утренняя зарядка и линейка',
+                    'Первая неделя: Командообразование и ориентирование',
+                    'Вторая неделя: Зарница и спортивные соревнования',
+                    'Третья неделя: Творческие конкурсы и прощальный костёр'
+                ],
+                contacts: 'www.sokol.razvitie40.ru | Тел: +7 (4842) 99-99-99',
+                age: '8-16 лет',
+                price: '36 000 ₽ за смену'
+            }, {
+                id: 16,
+                title: 'Сокол: «Дни Достоевского»',
+                category: 'лагерь',
+                date: '2026-07-16',
+                time: 'все дни',
+                place: 'Лагерь «Сокол»',
+                desc: 'Путешествие по странам счастья: создание собственного государства с флагом, гербом и законами в игровой форме.',
+                link: 'https://sokol.razvitie40.ru/#shifts',
+                fullDesc: 'Уникальная смена, где дети создают собственное государство со своими законами, флагом и гербом. В процессе игры участники изучают основы обществознания, экономики и дипломатии. Смена развивает лидерские качества и гражданскую ответственность.',
+                program: [
+                    'День 1-3: Создание государства (флаг, герб, гимн)',
+                    'День 4-7: Формирование правительства и законов',
+                    'День 8-11: Экономическая игра и торговля',
+                    'День 12-14: Международные отношения и дипломатия'
+                ],
+                contacts: 'www.sokol.razvitie40.ru | Тел: +7 (4842) 99-99-99',
+                age: '10-15 лет',
+                price: '35 000 ₽ за смену'
+            }, {
+                id: 17,
+                title: 'Сокол: «IT смена»',
+                category: 'лагерь',
+                date: '2026-07-02',
+                time: 'все дни',
+                place: 'Лагерь «Сокол»',
+                desc: 'Создание игр, приложений, дизайн и вёрстка. Юные программисты изучат Unity, Python и веб-дизайн.',
+                link: 'https://sokol.razvitie40.ru/#shifts',
+                fullDesc: 'Продвинутая IT-смена для юных программистов. Участники изучают основы разработки игр (Unity), создания приложений (Python) и веб-дизайна (HTML/CSS). Каждый участник создаёт свой проект и защищает его в конце смены перед жюри.',
+                program: [
+                    'День 1-3: Основы программирования',
+                    'День 4-7: Создание игр на Unity',
+                    'День 8-10: Веб-дизайн и вёрстка',
+                    'День 11-14: Разработка мобильного приложения',
+                    'День 15: Презентация проектов'
+                ],
+                contacts: 'www.sokol.razvitie40.ru | Тел: +7 (4842) 99-99-99',
+                age: '12-17 лет',
+                price: '42 000 ₽ за смену'
+            }, {
+                id: 18,
+                title: 'Сокол: «Лето в царстве сновидений»',
+                category: 'лагерь',
+                date: '2026-08-17',
+                time: 'все дни',
+                place: 'Лагерь «Сокол»',
+                desc: 'Погружение в мир грёз и фантазий: рисование, лепка, театр и создание костюмов для сказочных существ.',
+                link: 'https://sokol.razvitie40.ru/#shifts',
+                fullDesc: 'Волшебная смена для творческих и мечтательных детей. Каждый день посвящён новому сну: волшебные миры, фантастические существа и невероятные приключения. Дети занимаются рисованием, лепкой, театром и созданием костюмов.',
+                program: [
+                    'День 1-3: Мир фантазий и первое знакомство',
+                    'День 4-7: Создание волшебных существ',
+                    'День 8-11: Строительство сказочного города',
+                    'День 12-14: Большой карнавал сновидений'
+                ],
+                contacts: 'www.sokol.razvitie40.ru | Тел: +7 (4842) 99-99-99',
+                age: '6-12 лет',
+                price: '34 000 ₽ за смену'
+            },
+            // ============================================================
+            //  НОВЫЕ ДОБАВЛЕННЫЕ МЕРОПРИЯТИЯ
+            // ============================================================
+            {
+                id: 19,
+                title: 'Ночной забег «Стражи ночи»',
+                category: 'спорт',
+                date: '2026-08-07',
+                time: '22:00',
+                place: 'Центральный парк культуры и отдыха',
+                desc: 'Забег на 5 км в темноте с фонариками и светящимися браслетами. Музыка, адреналин и более 600 участников.',
+                link: 'https://arenora.ru/news/svyshe-600-begunov-vyydut-na-nochnoy-2026-08-07',
+                fullDesc: '«Стражи ночи» — это самый яркий и атмосферный ночной забег в Калуге. Участники бегут по освещённой трассе парка под специальный плейлист, а финишёров ждут уникальные светящиеся медали и горячий чай на финише. Эмоции, которые невозможно забыть!',
+                program: [
+                    '22:00 — Общий старт забега на 5 км',
+                    '23:00 — Церемония награждения и световое шоу'
+                ],
+                contacts: 'Регистрация: https://arenora.ru | Обязательна предварительная регистрация.',
+                age: '16+',
+                price: '700 ₽'
+            }, {
+                id: 20,
+                title: 'Спектакль «Гамлет»',
+                category: 'театр',
+                date: '2026-09-24',
+                time: '18:30',
+                place: 'Калужский областной драматический театр (ул. Театральная, 15)',
+                desc: 'Классическая постановка великой трагедии Шекспира от ведущей труппы Калужского драмтеатра. Вечная драма страсти и выбора.',
+                link: 'https://teatrkaluga.ru/',
+                fullDesc: 'Калужский драмтеатр представляет премьеру сезона — спектакль «Гамлет». Зрителей ждёт глубокое прочтение бессмертной трагедии Шекспира в сочетании с современной режиссурой и выразительной сценографией. В главных ролях — ведущие артисты театра.',
+                program: [
+                    '18:30 — Начало спектакля',
+                    '21:00 — Окончание спектакля'
+                ],
+                contacts: 'Касса: +7 (4842) 50-98-66 | Билеты доступны на сайте театра.',
+                age: '12+',
+                price: 'от 500 ₽ до 1500 ₽'
+            }, {
+                id: 21,
+                title: 'Выставка «Сокровища музейного фонда»',
+                category: 'выставка',
+                date: '2026-08-15',
+                time: '11:00-19:00',
+                place: 'Музейно-краеведческий центр «Палаты Коробовых»(ул Плеханова, д 88)',
+                desc: 'В витринах сосредоточены предметы, которые были подарены музею, найдены в результате археологических раскопок и обследований древних городищ и поселений.',
+                link: 'https://kaluga-museum.ru/expositions/sokrovishha-muzejnogo-fonda/',
+                fullDesc: 'Фонды музея-заповедника включают в себя богатую и разнообразную коллекцию посуды из фарфора, фаянса, а также из разных видов металлов. На выставке представлены образцы металлической посуды из Польши, Англии, изделия из серебра, изготовленные в России в начале XX в. Гордостью музейных фондов является посуда, выполненная мастерами из Персии - знаменитая во всем мире персидская чеканка (галямзани).',
+                program: [
+                    '11:00 — Открытие выставки',
+                    'Работает с 11:00 до 19:00, касса до 18:00'
+                ],
+                contacts: 'Тел: +7 (4842) 72-42-19 | Вход по предварительной записи для групп.',
+                age: '6+',
+                price: 'от 50 ₽'
+            }, {
+                id: 22,
+                title: 'Концерт «Мир, придуманный нами»',
+                category: 'Концерт',
+                date: '2026-08-20',
+                time: '19:00',
+                place: 'Концертная площадка «Гостиный двор»(ул. Ленина, д. 126)',
+                desc: 'Вас ждет путешествие в страну, которой нет ни на одной карте мира, но которая есть в душе у каждого человека.',
+                link: 'https://www.culture.ru/events/6880821/koncert-mir-pridumannyi-nami?location=russia',
+                fullDesc: 'Концерт в исполнении народного хореографического коллектива Viva dance с участием музыкального лектория Калужской областной филармонии — это гимн любви к родине, признание в верности ее культуре, ее истории, ее бесконечной красоте.Программа наполнена русскими народными танцами,воспевающими величие России,ее природу,душу и традиции: «Да здравствует Россия!»,«Широка страна моя родная»,«Русь»,«Ой ты,рожь»,«Родная земля»,«Русская плясовая».',
+                program: [
+                    '19:00 — Начало концерта',
+                    '20:50 — Продолжение концерта'
+                ],
+                contacts: 'E-mail: cultrf@mkrf.ru',
+                age: '6+',
+                price: 'от 200 ₽'
+            }, {
+                id: 23,
+                title: 'Спектакль «Барышня-крестьянка»',
+                category: 'театр',
+                date: '2026-09-19',
+                time: '18:00',
+                place: 'Калужский ТЮЗ (ул. Салтыкова-Щедрина, 10)',
+                desc: '«Входит в сборник «Повести покойного Ивана Петровича Белкина», А. С. Пушкина.',
+                link: 'https://tuzkaluga.ru/',
+                fullDesc: 'Театр юного зрителя приглашает родителей с детьми на спектакль «Барышня-крестьянка». В наши дни спектакль Калужского ТЮЗа в постановке Андрея Цисарука представляет собой ту самую историю отношений Лизы Муромской, представившейся крестьянкой Акулиной, и Алексея Берестова, убеждая зрителя в том, что классика может быть не скучной, тонкой, смешной и психологически точной.',
+                program: [
+                    '18:00 — Начало представления',
+                    '20:00 — Окончание спектакля'
+                ],
+                contacts: 'Адрес: ул. Марата, д. 2 | Тел: +7 (4842) 40-43-11',
+                age: '12+',
+                price: 'от 650 ₽'
+            }, {
+                id: 24,
+                title: 'Кинофильм «Одиссея»',
+                category: 'кино',
+                date: '2026-08-19',
+                time: '12:15',
+                place: 'Синема Стар Калуга РИО (ул. Кирова, д. 19)',
+                desc: 'Фильм от Кристофера Нолана, актёры: Трэвис Скотт , Роберт Паттинсон, Мэтт Дэймон, Том Холланд, Кори Хокинс',
+                link: 'https://cinemastar.ru/order/session/871722',
+                fullDesc: 'После Троянской войны Одиссей, царь Итаки, во главе небольшого войска возвращается домой к своей жене Пенелопе. На своём пути Одиссей сталкивается со множеством испытаний, встречает циклопов, сирен и великанов-людоедов.',
+                program: [
+                    '12:15 — Начало киносеанса',
+                    '15:25 — Конец киносеанса'
+                ],
+                contacts: 'Следите за обновлениями на сайте.',
+                age: '18+',
+                price: 'от 500 ₽'
+            }, {
+                id: 25,
+                title: 'Экскурсия «Циолковский и космос»',
+                category: 'экскурсия',
+                date: '2026-09-03',
+                time: '12:00',
+                place: 'Государственный музей космонавтики им. К. Э. Циолковского',
+                desc: 'Специализированная экскурсия по музею с мастер-классом по сборке действующей модели ракеты.',
+                link: 'https://gmik.ru/ekskursii/',
+                fullDesc: 'Углублённая экскурсия, посвящённая жизни и научным трудам Константина Циолковского. Вы узнаете о зарождении космонавтики, увидите уникальные экспонаты, а также примете участие в увлекательном мастер-классе по сборке модели ракеты, которая сможет взлететь!',
+                program: [
+                    '12:00 — Экскурсия по залам музея',
+                    '13:30 — Мастер-класс по ракетомоделированию'
+                ],
+                contacts: 'Запись по телефону: 8 (800) 200-79-22 | Количество мест ограничено.',
+                age: '6+',
+                price: '450 ₽'
+            }, {
+                id: 26,
+                title: 'Концерт группы «Radio Tapok»',
+                category: 'Концерт. РОК. Металл.',
+                date: '2026-09-12',
+                time: '20:00',
+                place: 'Арена КТЗ(ул. Московская, 212)',
+                desc: 'На выступлении каждый зритель сможет окунуться в отечественную историю под тяжёлые гитарные рифы.',
+                link: 'https://afisha.yandex.ru/kaluga/concert/radio-tapok-tour?source=selection-events&rubricCode=concert&refererSelection=main_page_landing&refererSurface=selection',
+                fullDesc: 'Концептуальная программа будет состоять из лучших авторских работ на военно-историческую тематику — «Высота 776», «Цусима», «Петропавловск» и других, однако на концерте можно будет услышать и всем полюбившиеся старенькие хиты, ставшие уже неотъемлемой частью каждого выступления артиста.Впечатляющее шоу,мощный звук,удивительная рокерская атмосфера и только твои любимые авторские хиты!',
+                program: [
+                    '20:00 — Начало концерта'
+                ],
+                contacts: '+7 (4842) 20-11-33',
+                age: '6+',
+                price: 'от 2000 ₽'
+            },
+        ];
+
+        // ============================================================
+        //  ДАННЫЕ ЛАГЕРЕЙ
+        // ============================================================
+        const campsData = [{
+            name: 'Сокол',
+            link: 'https://sokol.razvitie40.ru/#shifts',
+            shifts: [{
+                dates: '01 июня – 21 июня',
+                title: 'Печать сказочной темницы',
+                desc: 'Каждый день пишем новую главу собственной книги',
+                tags: ['Рождение истории', 'Главный герой', 'Тайны персонажей', 'Интриги и повороты', 'Финал']
+            }, {
+                dates: '24 июня – 14 июля',
+                title: 'Гигантская сменка',
+                desc: 'Погружение в атмосферу легендарных «зарниц» и песен у костра',
+                tags: ['Дружба', 'Костер', 'Салют', 'Зарница', 'Горн']
+            }, {
+                dates: '16 июля – 29 июля',
+                title: 'Дни Достоевского',
+                desc: 'Путешествие по странам счастья с возможностью создать свою страну',
+                tags: ['Свой флаг', 'Свой герб', 'Свои законы', 'Добрые дела', 'Творчество']
+            }, {
+                dates: '02 июля – 15 июля',
+                title: 'IT смена',
+                desc: 'Создание будущего уже сейчас: игры, приложения, дизайн',
+                tags: ['Создание игр', 'Приложения', 'Дизайн и верстка', 'IT-проекты', 'Эволюция IT']
+            }, {
+                dates: '17 августа – 30 августа',
+                title: 'Лето в царстве сновидений',
+                desc: 'Погружение в мир грёз и фантазий',
+                tags: ['Хранитель снов', 'Волшебный храм', 'Творчество чудес', 'Рукоделие', 'Уникальные поделки']
+            }]
+        }, {
+            name: 'Смена',
+            link: 'https://вымпел-калуга.рф/detskij-ozdorovitelnyj-lager-smena',
+            shifts: [{
+                dates: '02 июня – 22 июня',
+                title: 'Планета спорта',
+                desc: 'Интенсивные тренировки, командные игры и олимпийские соревнования.',
+                tags: ['Футбол', 'Волейбол', 'Баскетбол', 'Плавание', 'ГТО']
+            }, {
+                dates: '25 июня – 15 июля',
+                title: 'Арт-бум',
+                desc: 'Творческая мастерская: живопись, скульптура, театр и музыка.',
+                tags: ['Рисование', 'Глина', 'Актерское мастерство', 'Вокал', 'Перформанс']
+            }, {
+                dates: '18 июля – 31 июля',
+                title: 'Юный исследователь',
+                desc: 'Научные эксперименты, робототехника и познавательные квесты.',
+                tags: ['Роботы', 'Химия', 'Физика', 'Астрономия', 'Эксперименты']
+            }]
+        }, {
+            name: 'Белка',
+            link: 'https://deti-travel.ru/camp/1208/',
+            shifts: [{
+                dates: '05 июня – 25 июня',
+                title: 'Лесные приключения',
+                desc: 'Жизнь в лесу: ориентирование, выживание, экологические игры.',
+                tags: ['Костер', 'Поход', 'Карта', 'Следопыт', 'Экология']
+            }, {
+                dates: '28 июня – 18 июля',
+                title: 'Мастерская чудес',
+                desc: 'Изготовление поделок из природных материалов, рукоделие.',
+                tags: ['Поделки', 'Шишки', 'Листья', 'Глина', 'Декупаж']
+            }, {
+                dates: '21 июля – 10 августа',
+                title: 'Звездный десант',
+                desc: 'Космическая тематика, конструирование ракет, изучение созвездий.',
+                tags: ['Космос', 'Ракеты', 'Планеты', 'Астрономия', 'Фантастика']
+            }]
+        }, {
+            name: 'Витязь',
+            link: 'https://www.vityaz-camp.ru/',
+            shifts: [{
+                dates: '08 июня – 28 июня',
+                title: 'Рыцарский турнир',
+                desc: 'Изучение истории, фехтование, стрельба из лука, рыцарские игры.',
+                tags: ['Меч', 'Лук', 'Доспехи', 'История', 'Турнир']
+            }, {
+                dates: '02 июля – 22 июля',
+                title: 'Секреты ремесел',
+                desc: 'Гончарное дело, кузнечное мастерство, ткачество и резьба.',
+                tags: ['Гончар', 'Кузнец', 'Ткач', 'Резьба', 'Мастер-класс']
+            }, {
+                dates: '26 июля – 15 августа',
+                title: 'Экспедиция в прошлое',
+                desc: 'Археологические раскопки, поиск древних артефактов, реконструкция.',
+                tags: ['Археология', 'Раскопки', 'Артефакты', 'История', 'Реконструкция']
+            }]
+        }];
+
+        // ============================================================
+        //  DOM ЭЛЕМЕНТЫ
+        // ============================================================
+        const eventsContainer = document.getElementById('eventsContainer');
+        const campsContainer = document.getElementById('campsContainer');
+        const mainPage = document.getElementById('mainPage');
+        const eventPage = document.getElementById('eventPage');
+
+        // ============================================================
+        //  ФУНКЦИИ НАВИГАЦИИ
+        // ============================================================
+        function goToMainPage() {
+            mainPage.classList.remove('hidden');
+            eventPage.classList.remove('active');
+            eventPage.innerHTML = '';
+            window.scrollTo(0, 0);
+        }
+
+        function showEventDetail(eventId) {
+            const event = eventsData.find(e => e.id === eventId);
+            if (!event) return;
+
+            const dateDisplay = formatDate(event.date);
+
+            eventPage.innerHTML = `
+                <div class="container">
+                    <button class="back-btn" onclick="goToMainPage()">← Назад к афише</button>
+                    
+                    <div class="event-detail">
+                        <div class="event-detail-header">
+                            <div class="event-detail-category">${event.category}</div>
+                            <h1 class="event-detail-title">${event.title}</h1>
+                            <div class="event-detail-meta">
+                                <div class="event-detail-meta-item">📅 ${dateDisplay}</div>
+                                <div class="event-detail-meta-item">🕐 ${event.time}</div>
+                                <div class="event-detail-meta-item">📍 ${event.place}</div>
+                                <div class="event-detail-meta-item">👤 ${event.age}</div>
+                                <div class="event-detail-meta-item">💰 ${event.price}</div>
+                            </div>
+                        </div>
+
+                        <div class="event-detail-info">
+                            <h3>О мероприятии</h3>
+                            <p>${event.fullDesc}</p>
+                        </div>
+
+                        <div class="event-detail-program">
+                            <h3>📋 Программа</h3>
+                            ${event.program.map(item => `<div class="program-item">• ${item}</div>`).join('')}
+                        </div>
+
+                        <div class="event-detail-contacts">
+                            <h3>📞 Контакты и информация</h3>
+                            <div class="contact-item">${event.contacts}</div>
+                            <a href="${event.link}" target="_blank" rel="noopener noreferrer" class="event-original-link">Перейти на официальный сайт →</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            mainPage.classList.add('hidden');
+            eventPage.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // ============================================================
+        //  ФОРМАТИРОВАНИЕ ДАТ
+        // ============================================================
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr + 'T00:00:00');
+            const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+            const days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+            return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+        }
+
+        // ============================================================
+        //  РЕНДЕРИНГ
+        // ============================================================
+        function renderEventCard(event) {
+            const dateDisplay = formatDate(event.date);
+            return `
+                <div class="event-card" data-category="${event.category}" data-date="${event.date}">
+                    <div class="event-category">${event.category}</div>
+                    <div class="event-title">${event.title}</div>
+                    <div class="event-meta">
+                        <span>📅 ${dateDisplay}</span>
+                        <span>🕐 ${event.time}</span>
+                        <span>📍 ${event.place}</span>
+                    </div>
+                    <div class="event-desc">${event.desc}</div>
+                    <button class="event-link" data-event-id="${event.id}">Подробнее →</button>
+                </div>
+            `;
+        }
+
+        function renderEvents(filterCategory = 'all', filterDate = '') {
+            let filtered = eventsData;
+            if (filterCategory !== 'all') {
+                filtered = filtered.filter(e => e.category === filterCategory);
+            }
+            if (filterDate) {
+                filtered = filtered.filter(e => e.date === filterDate);
+            }
+
+            // ============================================================
+            // ДОБАВЛЕНА СОРТИРОВКА: сначала по дате, потом по времени начала
+            // ============================================================
+            filtered.sort((a, b) => {
+                // Сравниваем даты
+                const dateCompare = a.date.localeCompare(b.date);
+                if (dateCompare !== 0) return dateCompare;
+
+                // Если даты одинаковые, извлекаем и сравниваем время начала
+                const timeA = a.time.split('-')[0].trim();
+                const timeB = b.time.split('-')[0].trim();
+                return timeA.localeCompare(timeB);
+            });
+            // ============================================================
+
+            if (filtered.length === 0) {
+                eventsContainer.innerHTML = `<div class="empty-msg">😕 Ничего не найдено. Попробуйте изменить фильтры или посмотреть другие даты.</div>`;
+                return;
+            }
+            eventsContainer.innerHTML = filtered.map(renderEventCard).join('');
+        }
+
+        function renderCamps() {
+            let html = '';
+            campsData.forEach(camp => {
+                html += `<div class="camp-group">`;
+                html += `<div class="camp-group-title">
+                            🏕️ Лагерь «${camp.name}» 
+                            <a href="${camp.link}" target="_blank">Официальный сайт →</a>
+                        </div>`;
+                html += `<div class="camp-shifts">`;
+                camp.shifts.forEach(shift => {
+                    html += `
+                        <div class="camp-shift">
+                            <span class="shift-dates">${shift.dates}</span>
+                            <div class="shift-title">${shift.title}</div>
+                            <div class="shift-desc">${shift.desc}</div>
+                            <div class="shift-tags">
+                                ${shift.tags.map(tag => `<span>${tag}</span>`).join('')}
+                            </div>
+                            <a href="${camp.link}" target="_blank" style="display:inline-block; margin-top:10px; font-weight:600; color:var(--accent-orange);">О смене →</a>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            });
+            campsContainer.innerHTML = html;
+        }
+
+        // ============================================================
+        //  ДЕЛЕГИРОВАНИЕ СОБЫТИЙ
+        // ============================================================
+        document.addEventListener('click', function(e) {
+            const target = e.target;
+
+            if (target.classList.contains('event-link')) {
+                const eventId = parseInt(target.getAttribute('data-event-id'));
+                if (eventId) {
+                    showEventDetail(eventId);
+                }
+            }
+        });
+
+        // ============================================================
+        //  ФИЛЬТРЫ
+        // ============================================================
+        const categoryFilter = document.getElementById('categoryFilter');
+        const dateFilter = document.getElementById('dateFilter');
+        const resetBtn = document.getElementById('resetFilters');
+
+        function applyFilters() {
+            const cat = categoryFilter.value;
+            const date = dateFilter.value;
+            renderEvents(cat, date);
+        }
+
+        categoryFilter.addEventListener('change', applyFilters);
+        dateFilter.addEventListener('change', applyFilters);
+        resetBtn.addEventListener('click', function() {
+            categoryFilter.value = 'all';
+            dateFilter.value = '';
+            renderEvents('all', '');
+        });
+
+        // ============================================================
+        //  ИНИЦИАЛИЗАЦИЯ
+        // ============================================================
+        renderEvents('all', '');
+        renderCamps();
+
+        document.querySelectorAll('.nav-links a, .footer-col a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    if (mainPage.classList.contains('hidden')) {
+                        goToMainPage();
+                        setTimeout(() => {
+                            const target = document.querySelector(targetId);
+                            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    } else {
+                        const target = document.querySelector(targetId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
